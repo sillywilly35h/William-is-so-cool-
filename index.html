@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>William is Epic</title>
+<style>
+/* General Styles */
+body {
+  margin: 0;
+  background: #0a0a0a;
+  overflow-x: hidden;
+  font-family: 'Arial Black', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+}
+
+/* Canvas for Hologram Text */
+#holoCanvas {
+  margin-top: 50px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 1000px;
+  height: 300px;
+  display: block;
+}
+
+/* Particle Effects */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Sections */
+section {
+  padding: 50px 20px;
+  text-align: center;
+}
+h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #00ffcc;
+  text-shadow: 2px 2px 10px #ff00ff;
+}
+p {
+  font-size: 18px;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Footer */
+footer {
+  padding: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #holoCanvas {
+    height: 200px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  p {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="holoCanvas"></canvas>
+
+<section>
+<h2>William is Legendary</h2>
+<p>Everything about William is epic. This website is proof. Watch the letters dance, glow, and transform like pure holographic magic.</p>
+</section>
+
+<section>
+<h2>Fun Facts About William</h2>
+<p>- William juggles like a pro 🤹‍♂️</p>
+<p>- William dominates Fortnite like a legend 🎮</p>
+<p>- William creates websites that are way cooler than anyone else 🔥</p>
+</section>
+
+<footer>
+© 2026 William – All Holo Rights Reserved
+</footer>
+
+<script>
+// Hologram Canvas Animation
+const canvas = document.getElementById('holoCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = canvas.offsetWidth;
+canvas.height = canvas.offsetHeight;
+
+let letters = "WILLIAM";
+let fontSize = 80;
+ctx.font = `${fontSize}px Arial Black`;
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+
+let particles = [];
+const particleCount = 200;
+
+// Create particles
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 2,
+    vy: (Math.random() - 0.5) * 2,
+    size: Math.random() * 3 + 1,
+    color: `hsl(${Math.random() * 360},100%,50%)`
+  });
+}
+
+// Animate Hologram Text and Particles
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Draw letters
+  for (let i = 0; i < letters.length; i++) {
+    const x = canvas.width/2 + (i - letters.length/2) * (fontSize + 10);
+    const y = canvas.height/2 + Math.sin(Date.now()/500 + i) * 20;
+    ctx.fillStyle = `hsl(${Date.now()/10 + i*50},100%,50%)`;
+    ctx.fillText(letters[i], x, y);
+  }
+  
+  // Draw particles
+  for (let p of particles) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    p.x += p.vx;
+    p.y += p.vy;
+    
+    // Bounce
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+  }
+  
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+// Resize canvas on window resize
+window.addEventListener('resize', () => {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+});
+</script>
+
+</body>
+</html>
